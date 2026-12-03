@@ -13,9 +13,11 @@
 &#xD;
 Put smartdns.conf in the config directory before starting. See https://pymumu.github.io/smartdns/en/ for configuration.&#xD;
 &#xD;
+Web UI (optional): add `plugin smartdns_ui.so`, `smartdns-ui.ip http://0.0.0.0:6080`, `smartdns-ui.user` and `smartdns-ui.password` to smartdns.conf, then open port 6080. Set your own password and keep `smartdns-ui.enable-terminal no` unless you need a shell.&#xD;
+&#xD;
 Port 53: in bridge mode the host's port 53 must be free. If something else on the host already uses it (or you run another DNS container), switch Network Type to a custom network (br0 / macvlan) and give the container its own IP.</Overview>
   <Category>Network:DNS</Category>
-  <WebUI/>
+  <WebUI>http://[IP]:[PORT:6080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/7a6163/unraid-templates/main/templates/smartdns.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/pymumu/smartdns/master/doc/smartdns.png</Icon>
   <License>https://github.com/pymumu/smartdns/blob/master/LICENSE</License>
@@ -23,4 +25,5 @@ Port 53: in bridge mode the host's port 53 must be free. If something else on th
   <Config Name="Config" Target="/etc/smartdns" Default="/mnt/user/appdata/smartdns" Mode="rw" Description="Directory holding smartdns.conf (and any ip-set / domain-set files it references)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/smartdns</Config>
   <Config Name="DNS (UDP)" Target="53" Default="53" Mode="udp" Description="DNS over UDP. Only used in bridge mode." Type="Port" Display="always" Required="false" Mask="false">53</Config>
   <Config Name="DNS (TCP)" Target="53" Default="53" Mode="tcp" Description="DNS over TCP. Only used in bridge mode." Type="Port" Display="always" Required="false" Mask="false">53</Config>
+  <Config Name="Web UI" Target="6080" Default="6080" Mode="tcp" Description="Web UI, only if the smartdns_ui plugin is enabled in smartdns.conf. Only used in bridge mode." Type="Port" Display="always" Required="false" Mask="false">6080</Config>
 </Container>
