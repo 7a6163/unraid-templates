@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>smartdns</Name>
+  <Repository>pymumu/smartdns:latest</Repository>
+  <Registry>https://hub.docker.com/r/pymumu/smartdns</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/7a6163/unraid-templates/issues</Support>
+  <Project>https://github.com/pymumu/smartdns</Project>
+  <Overview>SmartDNS is a local DNS server that queries several upstream servers (UDP, TCP, DoT, DoH, DoQ) and returns the fastest result. It supports per-domain upstream groups, domain rules, IP sets and ip-alias (map CDN IP ranges such as Cloudflare's to preferred IPs).&#xD;
+&#xD;
+Put smartdns.conf in the config directory before starting. See https://pymumu.github.io/smartdns/en/ for configuration.&#xD;
+&#xD;
+Port 53: in bridge mode the host's port 53 must be free. If something else on the host already uses it (or you run another DNS container), switch Network Type to a custom network (br0 / macvlan) and give the container its own IP.</Overview>
+  <Category>Network:DNS</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/7a6163/unraid-templates/main/templates/smartdns.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/pymumu/smartdns/master/doc/smartdns.png</Icon>
+  <License>https://github.com/pymumu/smartdns/blob/master/LICENSE</License>
+  <ExtraSearchTerms>dns doh dot adguard pihole cloudflare</ExtraSearchTerms>
+  <Config Name="Config" Target="/etc/smartdns" Default="/mnt/user/appdata/smartdns" Mode="rw" Description="Directory holding smartdns.conf (and any ip-set / domain-set files it references)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/smartdns</Config>
+  <Config Name="DNS (UDP)" Target="53" Default="53" Mode="udp" Description="DNS over UDP. Only used in bridge mode." Type="Port" Display="always" Required="false" Mask="false">53</Config>
+  <Config Name="DNS (TCP)" Target="53" Default="53" Mode="tcp" Description="DNS over TCP. Only used in bridge mode." Type="Port" Display="always" Required="false" Mask="false">53</Config>
+</Container>

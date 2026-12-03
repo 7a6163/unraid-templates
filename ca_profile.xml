@@ -1,0 +1,10 @@
+<CommunityApplications>
+  <Profile>
+Unraid Docker templates maintained by 7a6163. Templates point at the upstream projects' official images; this repository only ships the Unraid configuration.
+
+Apps: **SmartDNS** (pymumu/smartdns).
+
+Report template problems on GitHub Issues. Problems with the software itself belong upstream.
+  </Profile>
+  <WebPage>https://github.com/7a6163/unraid-templates</WebPage>
+</CommunityApplications>
