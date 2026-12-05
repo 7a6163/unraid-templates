@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Unraid Community Applications (CA) content, published from GitHub user `7a6163`. There is no build, no tests and no CI: the files are fetched by Unraid straight from `raw.githubusercontent.com/7a6163/unraid-templates/main/...`, so whatever is on `main` is live.
+Unraid Community Applications (CA) content, published from GitHub user `7a6163`. There is no build and no tests: the files are fetched by Unraid straight from `raw.githubusercontent.com/7a6163/unraid-templates/main/...`, so whatever is on `main` is live. The only CI is the daily plugin bump (below).
 
 - `templates/*.xml`: Docker container templates (`<Container version="2">`). Each points at the upstream project's official image; this repo ships only the Unraid configuration.
 - `plugins/*.plg`: Unraid plugins that install a tool on the host.
@@ -29,7 +29,7 @@ for f in ca_profile.xml templates/*.xml plugins/*.xml plugins/*.plg; do xmllint 
 
 Values live in `<!ENTITY>` declarations at the top and are referenced as `&name;` throughout. `upstream` is the upstream release (used in the download URL); `version` is the plugin version Unraid compares to offer updates. It equals `upstream`, plus `.N` for plugin-only changes (`0.46.1.1`). Every change users should get needs a `version` bump, or installed copies never update.
 
-- New upstream release: set `upstream` and `version` to it, download the release asset and put its SHA256 in `sha256` (Unraid refuses the file if it doesn't match).
+- New upstream release: `.github/workflows/bump-plugins.yml` checks daily and opens a PR that does this, for every `.plg` whose `<URL>` is `https://github.com/OWNER/REPO/releases/download/v&upstream;/&ENTITY;`. By hand: set `upstream` and `version` to it, download the release asset and put its SHA256 in `sha256` (Unraid refuses the file if it doesn't match).
 - Always add a `###<version>` entry at the top of `<CHANGES>`.
 
 The download is cached under `/boot/config/plugins/<name>/<upstream>/` on the flash drive so the plugin reinstalls offline at boot; the install script deletes other cached versions but must keep `config/`. `/root` is in RAM on Unraid, so anything that must survive a reboot (zellij's `/root/.config/zellij`) is symlinked to the flash drive by the install script, which reruns at every boot. Inline scripts are XML: write `&amp;` for a literal `&` (so avoid `&&`). The `Method="remove"` block must undo everything the install did.
