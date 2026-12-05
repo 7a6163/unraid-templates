@@ -12,6 +12,7 @@ Each file in `plugins/` installs a tool on the Unraid host. Install from **Plugi
 
 | Plugin | Installs | Upstream | URL |
 |---|---|---|---|
+| yazi | `yazi` and `ya` static binaries in `/usr/local/bin` | https://github.com/sxyazi/yazi | `https://raw.githubusercontent.com/7a6163/unraid-templates/main/plugins/yazi.plg` |
 | zellij | `zellij` static binary in `/usr/local/bin` | https://github.com/zellij-org/zellij | `https://raw.githubusercontent.com/7a6163/unraid-templates/main/plugins/zellij.plg` |
 
 Template problems: open an issue here. Problems with the software itself: report upstream.
