@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name     "zellij">
 <!ENTITY author   "7a6163">
-<!ENTITY version  "0.46.1.1">
+<!ENTITY version  "0.46.1.2">
 <!ENTITY upstream "0.46.1">
 <!ENTITY tarball  "zellij-no-web-x86_64-unknown-linux-musl.tar.gz">
 <!ENTITY sha256   "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf">
@@ -13,12 +13,24 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="terminal">
 
 <CHANGES>
+###0.46.1.2
+- Show a description on the Plugins page
+
 ###0.46.1.1
 - Keep the zellij config (/root/.config/zellij: config.kdl, theme, keybinds) on the flash drive so it survives reboots
 
 ###0.46.1
 - Initial release: installs the official zellij static binary (musl, no web server) to /usr/local/bin
 </CHANGES>
+
+<!-- Description shown on the Plugins page -->
+<FILE Name="/usr/local/emhttp/plugins/&name;/README.md">
+<INLINE>
+**zellij**
+
+A terminal workspace and multiplexer (an alternative to tmux and screen). Run `zellij` from SSH or the web terminal; sessions keep running after you close the terminal. Installs the official static build; config in /root/.config/zellij is kept on the flash drive.
+</INLINE>
+</FILE>
 
 <!-- Cached on the flash drive so the binary reinstalls offline at boot. Unraid verifies the SHA256. -->
 <FILE Name="&plgPATH;/&upstream;/&tarball;">
@@ -52,7 +64,7 @@ echo "$(/usr/local/bin/zellij --version) installed to /usr/local/bin, config in 
 <FILE Run="/bin/bash" Method="remove">
 <INLINE>
 rm -f /usr/local/bin/zellij /root/.config/zellij
-rm -rf &plgPATH;
+rm -rf &plgPATH; /usr/local/emhttp/plugins/&name;
 echo "zellij removed"
 </INLINE>
 </FILE>
