@@ -1,41 +1,57 @@
 <?xml version='1.0' standalone='yes'?>
 <!DOCTYPE PLUGIN [
-<!ENTITY name    "zellij">
-<!ENTITY author  "7a6163">
-<!ENTITY version "0.46.1">
-<!ENTITY tarball "zellij-no-web-x86_64-unknown-linux-musl.tar.gz">
-<!ENTITY sha256  "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf">
-<!ENTITY plgPATH "/boot/config/plugins/&name;">
+<!ENTITY name     "zellij">
+<!ENTITY author   "7a6163">
+<!ENTITY version  "0.46.1.1">
+<!ENTITY upstream "0.46.1">
+<!ENTITY tarball  "zellij-no-web-x86_64-unknown-linux-musl.tar.gz">
+<!ENTITY sha256   "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf">
+<!ENTITY plgPATH  "/boot/config/plugins/&name;">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&author;/unraid-templates/main/plugins/&name;.plg">
 ]>
 
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="terminal">
 
 <CHANGES>
+###0.46.1.1
+- Keep the zellij config (/root/.config/zellij: config.kdl, theme, keybinds) on the flash drive so it survives reboots
+
 ###0.46.1
 - Initial release: installs the official zellij static binary (musl, no web server) to /usr/local/bin
 </CHANGES>
 
 <!-- Cached on the flash drive so the binary reinstalls offline at boot. Unraid verifies the SHA256. -->
-<FILE Name="&plgPATH;/&version;/&tarball;">
-<URL>https://github.com/zellij-org/zellij/releases/download/v&version;/&tarball;</URL>
+<FILE Name="&plgPATH;/&upstream;/&tarball;">
+<URL>https://github.com/zellij-org/zellij/releases/download/v&upstream;/&tarball;</URL>
 <SHA256>&sha256;</SHA256>
 </FILE>
 
 <FILE Run="/bin/bash">
 <INLINE>
 set -e
-tar -xzf &plgPATH;/&version;/&tarball; -C /usr/local/bin zellij
+tar -xzf &plgPATH;/&upstream;/&tarball; -C /usr/local/bin zellij
 chmod 755 /usr/local/bin/zellij
-# drop tarballs of older versions
-find &plgPATH; -mindepth 1 -maxdepth 1 -type d ! -name &version; -exec rm -rf {} +
-echo "$(/usr/local/bin/zellij --version) installed to /usr/local/bin"
+# drop tarballs of older versions, keep the config
+find &plgPATH; -mindepth 1 -maxdepth 1 -type d ! -name &upstream; ! -name config -exec rm -rf {} +
+
+# /root is in RAM on Unraid and zellij writes config.kdl there on first start; point it at the flash drive
+cfg=&plgPATH;/config
+link=/root/.config/zellij
+if [ ! -d $cfg ]; then
+  # first run of this version: keep whatever zellij already wrote this boot
+  if [ -d $link ]; then cp -r $link $cfg; else mkdir -p $cfg; fi
+fi
+rm -rf $link
+mkdir -p /root/.config
+ln -s $cfg $link
+
+echo "$(/usr/local/bin/zellij --version) installed to /usr/local/bin, config in $cfg"
 </INLINE>
 </FILE>
 
 <FILE Run="/bin/bash" Method="remove">
 <INLINE>
-rm -f /usr/local/bin/zellij
+rm -f /usr/local/bin/zellij /root/.config/zellij
 rm -rf &plgPATH;
 echo "zellij removed"
 </INLINE>
