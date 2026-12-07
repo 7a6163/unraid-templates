@@ -7,6 +7,6 @@
   <Support>https://github.com/7a6163/unraid-templates/issues</Support>
   <Project>https://github.com/zellij-org/zellij</Project>
   <Category>Tools:System</Category>
-  <IconFA>terminal</IconFA>
+  <Icon>https://raw.githubusercontent.com/zellij-org/zellij/main/assets/logo.png</Icon>
   <License>MIT</License>
 </Plugin>
