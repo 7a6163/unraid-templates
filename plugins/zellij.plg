@@ -26,7 +26,7 @@
 <!-- Description shown on the Plugins page -->
 <FILE Name="/usr/local/emhttp/plugins/&name;/README.md">
 <INLINE>
-**zellij**
+**Zellij**
 
 A terminal workspace and multiplexer (an alternative to tmux and screen). Run `zellij` from SSH or the web terminal; sessions keep running after you close the terminal. Installs the official static build; config in /root/.config/zellij is kept on the flash drive.
 </INLINE>

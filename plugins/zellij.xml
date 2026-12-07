@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Plugin>
-  <Name>zellij</Name>
-  <Overview>Installs zellij, a terminal workspace and multiplexer (an alternative to tmux and screen), on the Unraid host. Run "zellij" from SSH or the web terminal; sessions survive closing the terminal. Uses the official static musl build from the zellij-org GitHub releases (no web server variant), checked by SHA256 and cached on the flash drive so it reinstalls offline at boot. Config (/root/.config/zellij, including the theme) is kept on the flash drive in /boot/config/plugins/zellij/config so it survives reboots; removing the plugin deletes it.</Overview>
+  <Name>Zellij</Name>
+  <Overview>Installs Zellij, a terminal workspace and multiplexer (an alternative to tmux and screen), on the Unraid host. Run "zellij" from SSH or the web terminal; sessions survive closing the terminal. Uses the official static musl build from the zellij-org GitHub releases (no web server variant), checked by SHA256 and cached on the flash drive so it reinstalls offline at boot. Config (/root/.config/zellij, including the theme) is kept on the flash drive in /boot/config/plugins/zellij/config so it survives reboots; removing the plugin deletes it.</Overview>
   <PluginURL>https://raw.githubusercontent.com/7a6163/unraid-templates/main/plugins/zellij.plg</PluginURL>
   <PluginAuthor>7a6163</PluginAuthor>
   <Support>https://github.com/7a6163/unraid-templates/issues</Support>

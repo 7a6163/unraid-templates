@@ -20,7 +20,7 @@
 <!-- Description shown on the Plugins page -->
 <FILE Name="/usr/local/emhttp/plugins/&name;/README.md">
 <INLINE>
-**yazi**
+**Yazi**
 
 A fast terminal file manager. Run `yazi` from SSH, the web terminal or zellij to browse and manage /mnt/user, the array disks and appdata. Installs the official static build; config in /root/.config/yazi is kept on the flash drive.
 </INLINE>
