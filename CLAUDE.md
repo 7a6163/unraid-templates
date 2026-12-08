@@ -23,6 +23,7 @@ for f in ca_profile.xml templates/*.xml plugins/*.xml plugins/*.plg; do xmllint 
 
 - New container template: add `templates/<app>.xml`, a row in the README table, and the app in the `Apps:` line of `ca_profile.xml`. Set `<TemplateURL>` to its own raw GitHub URL.
 - New plugin: add both `plugins/<name>.plg` and `plugins/<name>.xml`, plus a row in the README plugins table. The `.xml` `<PluginURL>` must match the `.plg`'s `pluginURL`.
+- Plugin icons: CA shows the `.xml` `<Icon>` URL, but the Unraid Plugins page only shows a local `.png` named in the `.plg`'s `icon=`. So add a ~128px `plugins/images/<name>.png`; the `.plg` downloads it to the flash drive and copies it next to README.md (see yazi.plg).
 - Multi-paragraph `<Overview>` text uses `&#xD;` for line breaks.
 
 ## Plugin (.plg) pattern

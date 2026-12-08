@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name     "zellij">
 <!ENTITY author   "7a6163">
-<!ENTITY version  "0.46.1.2">
+<!ENTITY version  "0.46.1.3">
 <!ENTITY upstream "0.46.1">
 <!ENTITY tarball  "zellij-no-web-x86_64-unknown-linux-musl.tar.gz">
 <!ENTITY sha256   "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf">
@@ -10,9 +10,12 @@
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&author;/unraid-templates/main/plugins/&name;.plg">
 ]>
 
-<PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="terminal">
+<PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="&name;.png">
 
 <CHANGES>
+###0.46.1.3
+- Show the Zellij logo on the Plugins page
+
 ###0.46.1.2
 - Show a description on the Plugins page
 
@@ -32,6 +35,11 @@ A terminal workspace and multiplexer (an alternative to tmux and screen). Run `z
 </INLINE>
 </FILE>
 
+<!-- Plugins page icon: Unraid only shows a local .png, so it is cached on the flash drive like the binaries -->
+<FILE Name="&plgPATH;/&name;.png">
+<URL>https://raw.githubusercontent.com/&author;/unraid-templates/main/plugins/images/&name;.png</URL>
+</FILE>
+
 <!-- Cached on the flash drive so the binary reinstalls offline at boot. Unraid verifies the SHA256. -->
 <FILE Name="&plgPATH;/&upstream;/&tarball;">
 <URL>https://github.com/zellij-org/zellij/releases/download/v&upstream;/&tarball;</URL>
@@ -41,6 +49,7 @@ A terminal workspace and multiplexer (an alternative to tmux and screen). Run `z
 <FILE Run="/bin/bash">
 <INLINE>
 set -e
+install -m 644 &plgPATH;/&name;.png /usr/local/emhttp/plugins/&name;/
 tar -xzf &plgPATH;/&upstream;/&tarball; -C /usr/local/bin zellij
 chmod 755 /usr/local/bin/zellij
 # drop tarballs of older versions, keep the config

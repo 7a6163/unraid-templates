@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name     "yazi">
 <!ENTITY author   "7a6163">
-<!ENTITY version  "26.9.1">
+<!ENTITY version  "26.9.1.1">
 <!ENTITY upstream "26.9.1">
 <!ENTITY archive  "yazi-x86_64-unknown-linux-musl.zip">
 <!ENTITY sha256   "9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d">
@@ -10,9 +10,12 @@
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&author;/unraid-templates/main/plugins/&name;.plg">
 ]>
 
-<PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="folder-open">
+<PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="&name;.png">
 
 <CHANGES>
+###26.9.1.1
+- Show the Yazi logo on the Plugins page
+
 ###26.9.1
 - Initial release: installs the official yazi and ya static binaries (musl) to /usr/local/bin, config kept on the flash drive; Enter goes into folders (Unraid's vi can't open them)
 </CHANGES>
@@ -26,6 +29,11 @@ A fast terminal file manager. Run `yazi` from SSH, the web terminal or zellij to
 </INLINE>
 </FILE>
 
+<!-- Plugins page icon: Unraid only shows a local .png, so it is cached on the flash drive like the binaries -->
+<FILE Name="&plgPATH;/&name;.png">
+<URL>https://raw.githubusercontent.com/&author;/unraid-templates/main/plugins/images/&name;.png</URL>
+</FILE>
+
 <!-- Cached on the flash drive so the binaries reinstall offline at boot. Unraid verifies the SHA256. -->
 <FILE Name="&plgPATH;/&upstream;/&archive;">
 <URL>https://github.com/sxyazi/yazi/releases/download/v&upstream;/&archive;</URL>
@@ -35,6 +43,7 @@ A fast terminal file manager. Run `yazi` from SSH, the web terminal or zellij to
 <FILE Run="/bin/bash">
 <INLINE>
 set -e
+install -m 644 &plgPATH;/&name;.png /usr/local/emhttp/plugins/&name;/
 unzip -o -j -q &plgPATH;/&upstream;/&archive; '*/yazi' '*/ya' -d /usr/local/bin
 chmod 755 /usr/local/bin/yazi /usr/local/bin/ya
 # drop archives of older versions, keep the config
