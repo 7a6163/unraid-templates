@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name     "zellij">
 <!ENTITY author   "7a6163">
-<!ENTITY version  "0.46.1.3">
+<!ENTITY version  "0.46.1.4">
 <!ENTITY upstream "0.46.1">
 <!ENTITY tarball  "zellij-no-web-x86_64-unknown-linux-musl.tar.gz">
 <!ENTITY sha256   "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf">
@@ -13,6 +13,9 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="&name;.png">
 
 <CHANGES>
+###0.46.1.4
+- Fix sessions disappearing after the last SSH or web terminal login ends. Unraid's elogind deletes /run/user/0, where zellij kept its session sockets. Running sessions were cut off and listed as EXITED. Sockets now live in /tmp/zellij-0/sockets.
+
 ###0.46.1.3
 - Show the Zellij logo on the Plugins page
 
@@ -50,7 +53,17 @@ A terminal workspace and multiplexer (an alternative to tmux and screen). Run `z
 <INLINE>
 set -e
 install -m 644 &plgPATH;/&name;.png /usr/local/emhttp/plugins/&name;/
-tar -xzf &plgPATH;/&upstream;/&tarball; -C /usr/local/bin zellij
+mkdir -p /usr/local/lib/zellij
+tar -xzf &plgPATH;/&upstream;/&tarball; -C /usr/local/lib/zellij zellij
+chmod 755 /usr/local/lib/zellij/zellij
+# elogind deletes /run/user/0, zellij's default socket dir, when root's last login ends, cutting off running sessions.
+# A wrapper keeps every zellij started from SSH, the web terminal or `ssh -t server zellij ...` on one socket dir outside it.
+rm -f /usr/local/bin/zellij # a running zellij may hold the old binary open
+cat > /usr/local/bin/zellij &lt;&lt;'EOF'
+#!/bin/sh
+export ZELLIJ_SOCKET_DIR="${ZELLIJ_SOCKET_DIR:-/tmp/zellij-0/sockets}"
+exec /usr/local/lib/zellij/zellij "$@"
+EOF
 chmod 755 /usr/local/bin/zellij
 # drop tarballs of older versions, keep the config
 find &plgPATH; -mindepth 1 -maxdepth 1 -type d ! -name &upstream; ! -name config -exec rm -rf {} +
@@ -73,7 +86,7 @@ echo "$(/usr/local/bin/zellij --version) installed to /usr/local/bin, config in 
 <FILE Run="/bin/bash" Method="remove">
 <INLINE>
 rm -f /usr/local/bin/zellij /root/.config/zellij
-rm -rf &plgPATH; /usr/local/emhttp/plugins/&name;
+rm -rf &plgPATH; /usr/local/emhttp/plugins/&name; /usr/local/lib/zellij
 echo "zellij removed"
 </INLINE>
 </FILE>
