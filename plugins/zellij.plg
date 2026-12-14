@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name     "zellij">
 <!ENTITY author   "7a6163">
-<!ENTITY version  "0.46.1.4">
+<!ENTITY version  "0.46.1.5">
 <!ENTITY upstream "0.46.1">
 <!ENTITY tarball  "zellij-no-web-x86_64-unknown-linux-musl.tar.gz">
 <!ENTITY sha256   "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf">
@@ -13,6 +13,9 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="&name;.png">
 
 <CHANGES>
+###0.46.1.5
+- Fix "unknown terminal type" in panes when connecting from Ghostty, kitty or another terminal Unraid has no terminfo for: zellij falls back to TERM=xterm-256color
+
 ###0.46.1.4
 - Fix sessions disappearing after the last SSH or web terminal login ends. Unraid's elogind deletes /run/user/0, where zellij kept its session sockets. Running sessions were cut off and listed as EXITED. Sockets now live in /tmp/zellij-0/sockets.
 
@@ -58,10 +61,13 @@ tar -xzf &plgPATH;/&upstream;/&tarball; -C /usr/local/lib/zellij zellij
 chmod 755 /usr/local/lib/zellij/zellij
 # elogind deletes /run/user/0, zellij's default socket dir, when root's last login ends, cutting off running sessions.
 # A wrapper keeps every zellij started from SSH, the web terminal or `ssh -t server zellij ...` on one socket dir outside it.
+# Panes inherit TERM, and Unraid lacks terminfo for newer terminals (xterm-ghostty, xterm-kitty): `clear`, top and vi
+# in a pane fail with "unknown terminal type", so the wrapper falls back to xterm-256color for a TERM it doesn't know.
 rm -f /usr/local/bin/zellij # a running zellij may hold the old binary open
 cat > /usr/local/bin/zellij &lt;&lt;'EOF'
 #!/bin/sh
 export ZELLIJ_SOCKET_DIR="${ZELLIJ_SOCKET_DIR:-/tmp/zellij-0/sockets}"
+infocmp "$TERM" >/dev/null 2>&amp;1 || export TERM=xterm-256color
 exec /usr/local/lib/zellij/zellij "$@"
 EOF
 chmod 755 /usr/local/bin/zellij
