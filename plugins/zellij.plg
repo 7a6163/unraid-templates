@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name     "zellij">
 <!ENTITY author   "7a6163">
-<!ENTITY version  "0.46.1.5">
-<!ENTITY upstream "0.46.1">
+<!ENTITY version  "0.46.2">
+<!ENTITY upstream "0.46.2">
 <!ENTITY tarball  "zellij-no-web-x86_64-unknown-linux-musl.tar.gz">
-<!ENTITY sha256   "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf">
+<!ENTITY sha256   "d67bee93df7f870fabc1803c8520c250316f6821038ce44dbee007931c2f1c3f">
 <!ENTITY plgPATH  "/boot/config/plugins/&name;">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&author;/unraid-templates/main/plugins/&name;.plg">
 ]>
@@ -13,6 +13,9 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" support="https://github.com/7a6163/unraid-templates/issues" min="6.12.0" icon="&name;.png">
 
 <CHANGES>
+###0.46.2
+- Update to zellij 0.46.2
+
 ###0.46.1.5
 - Fix "unknown terminal type" in panes when connecting from Ghostty, kitty or another terminal Unraid has no terminfo for: zellij falls back to TERM=xterm-256color
 
